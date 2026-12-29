@@ -1,0 +1,15 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import {buildProgression,compareVariants,formatCopy,listVariants} from "../src/chords.js";
+test("C original I-V-vi-IV",()=>{assert.deepEqual(buildProgression("C").chords.map(c=>c.name),["C","G","Am","F"])});
+test("C maj9 last",()=>{assert.equal(buildProgression("C","maj9").chords[3].name,"Fmaj9")});
+test("Fmaj9 notes F A C E G",()=>{assert.deepEqual(buildProgression("C","maj9").chords[3].notes,["F","A","C","E","G"])});
+test("Dm9 notes D F A C E",()=>{assert.deepEqual(buildProgression("C","ii9").chords[3].notes,["D","F","A","C","E"])});
+test("G key transposes",()=>{assert.deepEqual(buildProgression("G").chords.map(c=>c.name),["G","D","Em","C"])});
+test("ii9 in C is Dm9",()=>{assert.equal(buildProgression("C","ii9").chords[3].name,"Dm9")});
+test("vi variant last Am",()=>{assert.equal(buildProgression("C","vi").chords[3].name,"Am")});
+test("sus variant",()=>{assert.equal(buildProgression("C","sus").chords[3].name,"Fsus4")});
+test("compare shares first three",()=>{const c=compareVariants("C","original","maj9");assert.equal(c.sharedFirstThree,true);assert.deepEqual(c.added,["E","G"])});
+test("copy format",()=>{assert.match(formatCopy("C","maj9"),/C 大調 I–V–vi–IVmaj9/)});
+test("variants list 5",()=>{assert.equal(listVariants().length,5)});
+test("bad key throws",()=>{assert.throws(()=>buildProgression("H"),RangeError)});
+test("bad variant throws",()=>{assert.throws(()=>buildProgression("C","nope"),RangeError)});
