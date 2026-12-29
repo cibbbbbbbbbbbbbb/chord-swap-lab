@@ -1,0 +1,1 @@
+{"name":"chord-swap-lab","version":"1.0.0","type":"module","description":"Same 4 chords, swap only the last one — A/B chord progression lab / 同 4 顆只換最後一顆","scripts":{"test":"node --test","demo":"node examples/demo.mjs"},"license":"MIT"}
